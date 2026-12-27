@@ -1,0 +1,16 @@
+.cena-fotos .acesa{display:block}
+.cena-medidas{margin-top:-16px;font-feature-settings:"tnum";color:var(--tinta2)}
+@media (prefers-reduced-motion:no-preference){
+  .js .cena{height:220svh}
+}
+@media (prefers-reduced-motion:no-preference) and (max-width:1000px) and (orientation:portrait){
+  .js .cena{height:190svh}
+}
+.contacto{margin-bottom:48px}
+#menu{margin-left:auto}
+.casa-cabeca{padding-block:120px 72px}
+.casa-cabeca .nota{grid-column:1/7;margin-top:16px}
+@media (max-width:700px){
+  .casa-cabeca{padding-block:72px 40px}
+  .casa-cabeca .nota{grid-column:1/-1}
+}

@@ -1,0 +1,54 @@
+{
+ "navegacao": {
+  "menu": "Menu",
+  "fechar_menu": "Fechar menu"
+ },
+ "cores": {
+  "varias": "Várias",
+  "marfim": "Marfim",
+  "rosa": "Rosa Sakura",
+  "lilas": "Lilás",
+  "anuncio": "Cor escolhida: {cor}"
+ },
+ "vasos": {
+  "alt": "{nome} em {cor}.",
+  "alt_aberto": "{nome} cortado ao meio, com a parede e o interior oco à vista.",
+  "abrir": "Ver por dentro",
+  "fechar": "Ver por fora",
+  "modelos": {
+   "vaso-madeixa-organica": {
+    "nome": "Vaso Madeixa",
+    "cor_inicial": "rosa"
+   },
+   "vaso-concha": {
+    "nome": "Vaso Concha",
+    "cor_inicial": "lilas"
+   },
+   "vaso-duna-alta": {
+    "nome": "Vaso Duna Alta",
+    "cor_inicial": "marfim"
+   },
+   "vaso-mare": {
+    "nome": "Vaso Maré",
+    "cor_inicial": "rosa"
+   },
+   "vaso-brisa": {
+    "nome": "Vaso Brisa",
+    "cor_inicial": "lilas"
+   }
+  }
+ },
+ "casa_banho": {
+  "modelos": {}
+ },
+ "familias": {
+  "modelos": {
+   "pano": {
+    "cor_inicial": "marfim"
+   },
+   "amachucado": {
+    "cor_inicial": "marfim"
+   }
+  }
+ }
+}

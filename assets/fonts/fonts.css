@@ -1,0 +1,3 @@
+/* Truculenta (opsz 72, wdth 100, wght 200-400) and Commissioner (FLAR 100, wght 100-600; use 400-600). SIL OFL 1.1, see the OFL-*.txt files here. */
+@font-face{font-family:"Truculenta Display";src:url("truculenta-display.woff2") format("woff2");font-weight:200 400;font-style:normal;font-display:swap}
+@font-face{font-family:"Commissioner Texto";src:url("commissioner-texto.woff2") format("woff2");font-weight:100 600;font-style:normal;font-display:swap}
