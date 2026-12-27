@@ -80,7 +80,7 @@ $('#cores-casa')?.addEventListener('change', (e) => escolherCor(e.target.value))
 $$('[data-tira]').forEach((b) => b.addEventListener('click', () => escolherCor(b.dataset.tira === cor ? 'varias' : b.dataset.tira)));
 
 const topo = $('#topo');
-const cenas = $$('.cena').map((e) => ({ e, l: -1, p: 0 }));
+const cenas = $$('.cena').map((e) => ({ e, inversa: 'inversa' in e.dataset, l: -1, p: 0 }));
 const zonas = $$('[data-chao]');
 const passo = (a, b, x) => Math.min(1, Math.max(0, (x - a) / (b - a)));
 let antes = scrollY, marcado = false, aSaltar = 0;
@@ -92,7 +92,7 @@ function cabecalho() {
   raiz.classList.toggle('no-topo', scrollY < 8);
   let tom = z?.dataset.tom;
   if (chao === 'cena') {
-    const c = cenas.find((x) => x.e === z), dia = parado.matches ? false : c.p < 0.32;
+    const c = cenas.find((x) => x.e === z), dia = parado.matches ? false : c.inversa ? c.p > 0.68 : c.p < 0.32;
     chao = dia ? 'areia' : 'noite';
     if (dia) tom = z.style.getPropertyValue('--dia');
   }
@@ -102,12 +102,12 @@ function cabecalho() {
 function cena(c, a) {
   const { e } = c, r = e.getBoundingClientRect();
   if (r.bottom < -a || r.top > 2 * a) return false;
-  const p = c.p = passo(0, 1, -r.top / (r.height - a)), l = passo(0.12, 0.52, p);
+  const p = c.p = passo(0, 1, -r.top / (r.height - a)), l = c.inversa ? 1 - passo(0.48, 0.88, p) : passo(0.12, 0.52, p);
   if (l !== c.l) { c.l = l; e.style.setProperty('--l', l.toFixed(4)); }
   e.classList.toggle('de-dia-ainda', p < 0.08);
-  e.classList.toggle('noite-feita', p >= 0.53);
-  e.classList.toggle('dentro-feito', p >= 0.72);
-  return p > 0.08 && p < 0.53;
+  e.classList.toggle('noite-feita', c.inversa ? p < 0.47 : p >= 0.53);
+  e.classList.toggle('dentro-feito', c.inversa ? p >= 0.2 && p < 0.47 : p >= 0.72);
+  return c.inversa ? p >= 0.47 && p < 0.9 : p > 0.08 && p < 0.53;
 }
 
 function aoRolar() {
